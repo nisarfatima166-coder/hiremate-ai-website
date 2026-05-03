@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cover Letter Generator - HireMate AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Inter',sans-serif; background:#0F172A; color:#fff;}
+    .glass-card{background:rgba(17,24,39,0.8); backdrop-filter:blur(12px); border-radius:24px; border:1px solid rgba(79,70,229,0.3); padding:2rem;}
+    .btn-gradient{background:linear-gradient(135deg,#4F46E5,#06B6D4); border:none; color:white; padding:12px 28px; border-radius:40px; font-weight:600;}
+    .navbar{background:rgba(15,23,42,0.95); backdrop-filter:blur(16px);}
+    .nav-link{color:#CBD5E1!important;}
+    textarea{background:#1E293B!important; border:1px solid #334155!important; color:white!important; border-radius:12px!important;}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top py-3"><div class="container"><a class="navbar-brand fw-bold fs-2 text-white" href="index.html"><i class="fas fa-brain me-2" style="color:#4F46E5"></i>HireMate AI</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav ms-auto gap-2"><li><a class="nav-link" href="index.html">Home</a></li><li><a class="nav-link" href="about.html">About</a></li><li><a class="nav-link" href="resume.html">Resume</a></li><li><a class="nav-link" href="cover-letter.html">Cover Letter</a></li><li><a class="nav-link" href="jobs.html">Jobs</a></li><li><a class="nav-link" href="tracker.html">Tracker</a></li><li><a class="nav-link" href="interview.html">Interview</a></li><li><a class="nav-link" href="pricing.html">Pricing</a></li><li><a class="nav-link" href="dashboard.html">Dashboard</a></li><li><a class="nav-link" href="login.html">Login</a></li></ul></div></div></nav>
+
+<div class="container py-5">
+  <h1 class="text-center mb-5" style="background:linear-gradient(135deg,#FFF,#94A3B8); -webkit-background-clip:text; background-clip:text; color:transparent;">AI Cover Letter Generator</h1>
+  <div class="row g-4">
+    <div class="col-lg-5"><div class="glass-card"><h3 class="mb-4">Job Details</h3><div class="mb-3"><label class="form-label">Job Title</label><input type="text" id="jobTitle" class="form-control" placeholder="Software Engineer"></div>
+    <div class="mb-3"><label class="form-label">Your Skills</label><textarea id="skillsCover" rows="3" class="form-control" placeholder="React, Python, Leadership"></textarea></div>
+    <div class="mb-3"><label class="form-label">Experience</label><textarea id="expCover" rows="3" class="form-control" placeholder="3 years in web development"></textarea></div>
+    <button class="btn btn-gradient w-100" onclick="generateLetter()">Generate Cover Letter</button></div></div>
+    <div class="col-lg-7"><div class="glass-card"><h3 class="mb-4">Your Cover Letter</h3><div id="letterOutput" style="white-space:pre-wrap; line-height:1.6;" class="text-secondary">Fill in the details and click generate to create your professional cover letter</div></div></div>
+  </div>
+</div>
+
+<script>
+function generateLetter(){
+  let title = document.getElementById('jobTitle').value || '[Job Title]';
+  let skills = document.getElementById('skillsCover').value || 'relevant skills';
+  let exp = document.getElementById('expCover').value || 'professional experience';
+  let letter = `Dear Hiring Manager,\n\nI am writing to express my strong interest in the ${title} position at your esteemed organization. With my background in ${skills} and ${exp}, I am confident in my ability to contribute effectively to your team.\n\nThroughout my career, I have developed strong expertise that aligns perfectly with your requirements. I am particularly excited about this opportunity because it allows me to combine my passion for innovation with my technical abilities.\n\nI would welcome the opportunity to discuss how my qualifications can benefit your organization. Thank you for considering my application.\n\nSincerely,\n[Your Name]\n+92 XXX XXXXXXX\n[Your Email]`;
+  document.getElementById('letterOutput').innerHTML = letter;
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
